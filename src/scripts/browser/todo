@@ -19,6 +19,7 @@
 - [ ] Dynamic Chip to grouped element/class
 - [ ] Dynamic Chip should be allowed to be persistent (don't delete on click)
 - [ ] Dynamic Selector avoids using AbortController due to baseline; remove limitation and instantiate arrow functions used in listeners as prototype methods.
+- [ ] Implement Combo-Box
 
 #### UI Mixins
 - [ ] Implement vertical behaviour for Slide

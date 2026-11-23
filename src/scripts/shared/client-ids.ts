@@ -10,8 +10,11 @@ export const CLIENT_ID = {
     loadDBFormModalId: 'load-form-modal',
 
     addEditableFieldButtonId: 'add-editable-send',
+    cancelAddEditableFieldButtonId: 'add-editable-cancel',
     openAddEditableFieldFormButtonId: 'add-editable-open',
     addEditableFieldFormModalId: 'add-editable-form-modal',
+    addEditableFieldConfirmModalId: 'add-editable-confirm-modal',
+    addEditableFieldFormId: 'add-editable-form',
 
     editableTypeSelectId: 'editable-type',
     editableLabelInputId: 'editable-label',

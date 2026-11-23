@@ -8,17 +8,23 @@ import { isNull } from "./is-null.js";
  * If omitted, no replacement is performed.
  * @returns normalized content inputted
  */
-export default function normalizeCellValue(value: string | number | null, options: CsvParserOptions) {
+export default function normalizeCellValue(value: string | number | null, {newLineReplacer}: CsvParserOptions) {
 
 	if (value === null || isNull(String(value))) return null;
-	if (value === 'TRUE') return true;
-	if (value === 'FALSE') return false;
+	if (typeof value === 'string') {
+		switch (value.toLocaleUpperCase()) {
+			case 'TRUE': case 'ON':
+				return true;
+			case 'FALSE': case 'OFF':
+				return false;
+		}
+	}
 	if (!isNaN(
 		typeof value === 'number'
 			? value
-			: Number(value.replace(',','.'))
+			: Number(value.replace(',', '.'))
 	)) return Number(value);
-	if (typeof value === 'string') return (options.newLineReplacer ? value.replaceAll(options.newLineReplacer, '\n').trim() : value.trim());
+	if (typeof value === 'string') return (newLineReplacer ? value.replaceAll(newLineReplacer, '\n').trim() : value.trim());
 	return value;
 
 }

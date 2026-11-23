@@ -363,7 +363,7 @@ function _implementControllerOptions(
     if (toggleOnClick) {
         const { signal } = abortController ?? (abortController = new AbortController());
         controller.addEventListener('click', (e: Event) => {
-            if (e.target instanceof Node && self.contains(e.target)) return;
+            //if (e.target instanceof Node && self.contains(e.target)) return;
             self.toggle();
         }, { signal });
     }

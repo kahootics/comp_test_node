@@ -357,6 +357,14 @@ class DataBase<T extends dbType = dbType> {
 
     // MANAGE EDITABLE FIELDS ==========================================================
 
+    #validateLabel(label: string) {
+        if (this.#editableFields.has(label as dataLabel))
+            throw new DuplicateKeyError(`An editable field with label "${label}" already exists for db ${this.#type}`);
+        if (Object.keys(this.#dataShape).includes(label))
+            throw new DuplicateKeyError(`An editable field of db ${this.#type} cannot have "${label}" as label of it is the name of one of the db's immutable fields`);
+        if (_isReservedKeyword(label))
+            throw new DuplicateKeyError(`An editable field cannot use a reserved keyword as label, "${label}" is not allowed`);
+    }
     /**
      * 
      * @param label - Name of the editable field to introduce.
@@ -364,17 +372,27 @@ class DataBase<T extends dbType = dbType> {
      * @param defVal - Default value to assign uninitialized fields.
      * @returns the instance of the new editable field descriptor.
      */
-    public async addEditableField<E extends editableType>(label: string, type: E, defVal: any, config: editableConfig<E>) {
-        if (this.#editableFields.has(label as dataLabel))
-            throw new DuplicateKeyError(`Editable field ${label} already exists for this db (${this.#type})`);
-        if (Object.keys(this.#dataShape).includes(label))
-            throw new DuplicateKeyError(`Editable field ${label} cannot have the same name as an immutable field in db ${this.#type}`);
-        if (_isReservedKeyword(label))
-            throw new DuplicateKeyError(`Editable field ${label} cannot use a reserved keyword in db ${this.#type}`);
-
-        const res = await EditableFieldDescriptor.create(this.#type, { label, type, defVal, config })
+    public async addEditableField<
+        E extends editableType
+    >({
+        label, type, defVal, config
+    }: { label: string, type: E, defVal: any, config: editableConfig<E> }) {
+        // Label validation (for in-DB conflicts)
+        this.#validateLabel(label);
+        const res = await EditableFieldDescriptor.create(this.#type, { label, type, defVal, config });
         this.#resetSchemasCaches();
         return res;
+    }
+
+    public async checkEditableField<
+        E extends editableType
+    >({
+        label, type, defVal, config
+    }: { label: string, type: E, defVal: any, config: editableConfig<E> }) {
+        // Label validation (for in-DB conflicts)
+        this.#validateLabel(label);
+        const preview = await EditableFieldDescriptor.preview(this.#type, { label, type, defVal, config });
+        return preview;
     }
 
     async deprecateEditableField(label: string) {

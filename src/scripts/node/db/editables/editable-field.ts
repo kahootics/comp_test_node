@@ -1,5 +1,5 @@
 import z from "zod";
-import { writeFile, rename, readFile } from 'node:fs/promises'
+import { writeFile, rename, readFile, mkdir } from 'node:fs/promises'
 import { PrivateConstructorError } from "../../../../errors/specialized-errors.mjs";
 import { DuplicateKeyError, IllegalAccessError, IllegalArgumentError, IllegalStateError, NotFoundError } from "../../../../errors/common-errors.mjs";
 import { dbTypeSchema } from "../base-field.js";
@@ -10,7 +10,8 @@ import type { dataLabel, dbType } from "../data-base-types.js";
 import { AsyncOperationQueue } from "../../../../tools/async-operation-queue.mjs";
 import { compileEditableTypes } from "../../tooling/compile-editable-types.js";
 import { _validateDBIdentifier } from "../helpers/validate-db-identifier.js";
-import type { editableType, editableConfig } from "../../../shared/editable-type-config.js";
+import { type editableType, type editableConfig, editableEntrySchema, type editableEntry } from "../../../shared/editable-type-config.js";
+import path from "node:path/posix";
 
 const { editablesPath } = dbConfig;
 
@@ -62,11 +63,6 @@ function _nonEmptyTuple(arr: string[]): [string, ...string[]] {
     return arr as [string, ...string[]];
 }
 
-const editableTypeKeys = Object.keys(makeSchema) as [editableType, ...editableType[]];
-export const editableTypeSchema = z.enum(editableTypeKeys);
-
-export const editableTypes = Array.from(editableTypeKeys);
-
 export type editableSchema = ReturnType<(typeof makeSchema)[editableType]>;
 export type editableValue = z.infer<editableSchema>;
 
@@ -93,17 +89,7 @@ const editableInputs = {
     ) => string
 };
 
-/**
- * Represents the schema of each descriptor (JSON-like)
- * while in the register.
- */
-const editableEntrySchema = z.object({
-    label: z.string(),
-    type: editableTypeSchema,
-    config: z.record(z.string(), z.unknown()),
-    defVal: z.any(),
-    deprecated: z.boolean().optional()
-});
+
 
 /** 
  * Schema for the register of all the descriptors.   
@@ -115,8 +101,6 @@ const allEditablesSchema = z.array(
         z.array(editableEntrySchema)
     ])
 );
-
-type editableEntry = z.infer<typeof editableEntrySchema>;
 
 // PRIVATE HELPERS ====================================================
 /**
@@ -229,6 +213,9 @@ export class EditableFieldDescriptor {
      * @param desc - Object ontaining the parameter to use for creating the descriptor.
      * @returns the descriptor created.
      * 
+     * @remarks
+     * Should be called by the database and not on its own.
+     * 
      * @throws {DuplicateKeyError} If the label specified is already being used for another descriptor in the same array.
      */
     static async create(db: dbType, desc: { label: string, type: editableType, defVal: any, config: Record<string, unknown> }) {
@@ -251,6 +238,29 @@ export class EditableFieldDescriptor {
 
         this.#defaultObjects.delete(db);
         await this.#updateRegister();
+
+        return validDesc;
+    }
+
+    /**
+     * Creates and validates an editable field descriptor for a database.
+     * 
+     * This method ensures the field can be created
+     * 
+     * @param db - Database in whose registered array the descriptor will be placed.
+     * @param desc - Object ontaining the parameter to use for creating the descriptor.
+     * @returns the descriptor created.
+     * 
+     * @throws {DuplicateKeyError} If the label specified is already being used for another descriptor in the same array.
+     */
+    static async preview(db: dbType, desc: { label: string, type: editableType, defVal: any, config: Record<string, unknown> }) {
+        
+        const validDesc = this.#of(desc);
+        const register = await this.#ensureRegister();
+
+        if (register.get(db)?.find(ed => ed.#label === validDesc.#label)) {
+            throw new DuplicateKeyError(`An editable field labelled as ${validDesc.label} already exists for db of type ${db}`);
+        }
 
         return validDesc;
     }
@@ -326,6 +336,13 @@ export class EditableFieldDescriptor {
 
         return this.#writeQueue.enqueue(async () => {
             const data = JSON.stringify(Array.from(register));
+            const pieces = path.normalize(editablesPath).split(path.sep);
+            let reconstruct = '';
+            for (const piece of pieces) {
+                if (piece === pieces[pieces.length -1]) continue;
+                reconstruct += piece + path.sep;
+                await mkdir(reconstruct, { recursive: true });
+            }
             const tmpPath = editablesPath + '.tmp';
             await writeFile(tmpPath, data, 'utf-8');
             await rename(tmpPath, editablesPath);

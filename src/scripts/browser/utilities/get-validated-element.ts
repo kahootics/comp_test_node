@@ -120,3 +120,29 @@ export function getQuerySelectedAllAs<
     const selectedEls = container.querySelectorAll(selectorString);
     return [...selectedEls].map(el => getValidatedElementBack(typeConstructor,el));
 }
+
+/**
+ * Utility function to retrieve a selection of elements
+ * validated with a type
+ * 
+ * @param typeConstructor - Type to get the elements validated for (must be Element or derived)
+ * @param selectorString - CSS selector string
+ * @param [container=document] - Element to select children from according to the selector string   
+ * Defaults to `document`
+ * @returns an array of elements of the requested type
+ * 
+ * @throws {SyntaxError} if the selector string is not a valid CSS selector
+ * @throws {ValidationError} If any element is not of requested type
+ */
+export function getQuerySelectedAs<
+    E extends Element = Element
+>(
+    typeConstructor: new (...args: any[]) => E,
+    selectorString: string,
+    container: Element|Document = document
+): E {
+    const element = container.querySelector(selectorString);
+    if(element instanceof typeConstructor) return element;
+    else if(element === null) throw new NullPointerError("the element");
+    else throw new ValidationError(`No ${typeConstructor.name} element can be found within "${container.nodeName}" using query string ${selectorString}`);
+}

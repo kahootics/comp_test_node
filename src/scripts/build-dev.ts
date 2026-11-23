@@ -8,6 +8,7 @@ import { IllegalAccessError } from "../errors/common-errors.mjs";
 import { bundleJsScripts } from "./node/writers/bundle-js-scripts.js";
 import { dictionayResolver } from "../tools/dictionary-resolver.mjs";
 import { CUSTOM_TAGS } from "./shared/client-custom-elements-tags.js";
+import { AddEditableFieldForm } from "./node/server/build-editable-field-form.js";
 
 if (!isDev) throw new IllegalAccessError(`Cannot build database and server in build-mode`);
 
@@ -46,10 +47,12 @@ const {
     openLoadDBFormButtonId,
     loadDBFormModalId,
     addEditableFieldFormModalId,
+    addEditableFieldFormId,
     databaseOperationsFieldsetId,
     containerId, containerTitleId,
     formCollapseControlId,
-    optionsFormId, mainMenuId,loggerId
+    optionsFormId, mainMenuId,loggerId,
+    cancelAddEditableFieldButtonId,addEditableFieldConfirmModalId
 } = CLIENT_ID;
 const { falseModal, falseSelect, dynamicSelector, expandable } = CUSTOM_TAGS;
 
@@ -80,12 +83,16 @@ const loadDBForm =
 // EDITABLE FIELD CREATION ===========================================
 const addEditableFieldForm =
     `<${falseModal} id="${addEditableFieldFormModalId}" controlledby="${openAddEditableFieldFormButtonId}">`
-    + `<form id="${''}" >`
+    + `<form id="${addEditableFieldFormId}" >`
     + '<p>Pick an option: </p>'
-    + `<button disabled id="${addEditableFieldButtonId}" type="button">Add Editable Field to Current DB</button>`
+    + AddEditableFieldForm
+    + `<button id="${addEditableFieldButtonId}" type="submit">Add Editable Field to Current DB</button>`
+    + `<button type="reset">Reset</button>`
     + '</form>'
+    + `<${falseModal} id="${addEditableFieldConfirmModalId}" controlledby="${cancelAddEditableFieldButtonId}"><p>Confirm action:</p><button type="submit">Confirm</button><button id="${cancelAddEditableFieldButtonId}" type="button">Cancel</button></${falseModal}>`
     + `</${falseModal}>`;
 
+// MAIN MENU =====================
 const mainMenu =
     `<${expandable} open controlledby="${formCollapseControlId}">`
     + `<form id="${mainMenuId}">`
@@ -101,10 +108,9 @@ const mainMenu =
     + `<div id="${loggerId}"></div>`
     + `</${expandable}>`
     + `<button type="button" aria-label="Collapse form" id="${formCollapseControlId}"></button>`
-// For adding an editable field to a database
 
 
-
+// DB DISPLAY TABLE ===========================================================
 const DBContainer = `<h2 id="${containerTitleId}"></h2><div id="${containerId}"><div/>`;
 
 
@@ -120,6 +126,5 @@ await writePage('Database Viewer', 'dist/index.html',
     body,
     `<script defer src="./data-client.js"></script>`,
     `<style>${styles}</style>`,
-    //'<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">'
 );
 runServer();
