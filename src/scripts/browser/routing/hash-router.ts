@@ -1,8 +1,8 @@
 
-import { IllegalArgumentError, ValidationError } from "../../../errors/common-errors.mjs";
-import { RouterInitializationError, RouterInvalidRequestError } from "../../../errors/route-errors.js";
-import { PrivateConstructorError } from "../../../errors/specialized-errors.mjs";
-import { escapeRegExp } from "../../../tools/string-parsers.mjs";
+import { IllegalArgumentError, ValidationError } from "custom-errors";
+import { RouterInitializationError, RouterInvalidRequestError } from "./route-errors.js";
+import { PrivateConstructorError } from "custom-errors";
+import { escapeRegExp } from "tools/parsers";
 import { hashRouterEvent, hashRouterRequestEvent, type hash, type HashRouterOptions, type route, type title } from "./router-types.js";
 import { HashRouterEvent } from "./hash-router-event.js";
 import type { HashRouterRequestEvent } from "./hash-router-request-event.js";

@@ -7,7 +7,7 @@ import { CLIENT_ID } from "../../shared/client-ids.js";
 import editableTypes from "../../shared/editable-type-config.js";
 import { DATA_ATTR } from "../../shared/data-attributes.js";
 import type { editableType } from "../../shared/editable-type-config.js";
-import { IllegalArgumentError } from "../../../errors/common-errors.mjs";
+import { IllegalArgumentError } from "custom-errors";
 import { ADD_EDITABLE_INPUT_NAME } from "../../shared/add-editable-field-form-names.js";
 
 const { editableLabelInputId, editableTypeSelectId } = CLIENT_ID;

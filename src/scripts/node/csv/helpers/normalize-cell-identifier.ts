@@ -1,4 +1,4 @@
-import { ValidationError } from "../../../../errors/common-errors.mjs";
+import { ValidationError } from "custom-errors";
 import type { CsvParserOptions } from "../csv-parser-options.js";
 import { isNull } from "./is-null.js";
 

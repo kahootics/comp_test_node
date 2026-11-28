@@ -1,8 +1,8 @@
-import { IllegalArgumentError, NullPointerError } from "../../../errors/common-errors.mjs";
+import { IllegalArgumentError, NullPointerError } from "custom-errors";
 import { type bundleID, type route, type routeData } from "./router-types.js";
 import { Request, Response } from "./routes-data-enums.js";
 import type { RequestMessage, ResponseMessage } from "./router-types.js";
-import { PrivateConstructorError, SingletonDuplicateError } from "../../../errors/specialized-errors.mjs";
+import { PrivateConstructorError, SingletonDuplicateError } from "custom-errors";
 
 
 function extractbundleID(route: route) {

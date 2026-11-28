@@ -1,6 +1,6 @@
 import sharp, { type Sharp } from "sharp";
 import z from "zod";
-import { IllegalArgumentError, ValidationError } from "../../../../errors/common-errors.mjs";
+import { IllegalArgumentError, ValidationError } from "custom-errors";
 import { AssetRule } from "../rule.js";
 import { Asset } from "../asset.js";
 

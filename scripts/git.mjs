@@ -8,7 +8,7 @@ const LN_INPUT = '$ ';
 
 import readline from 'node:readline/promises';
 import { createBranch, getCurrentBranch, mergeBranch, switchBranch } from './exec-cmd-sync.mjs';
-import { Log } from '../src/tools/logger.mjs';
+import { Log } from '../src/scripts/shared/logger.mjs';
 import { pushCurrentBranch } from './git-update.mjs';
 
 async function mainMenu() {

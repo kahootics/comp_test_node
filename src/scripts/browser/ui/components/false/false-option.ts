@@ -1,4 +1,4 @@
-import { IllegalAccessError } from "../../../../../errors/common-errors.mjs";
+import { IllegalAccessError } from "custom-errors";
 import type { label } from "./false-select.js";
 import type { value } from "./false-select-dropdown.js";
 

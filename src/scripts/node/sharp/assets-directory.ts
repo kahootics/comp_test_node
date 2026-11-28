@@ -3,14 +3,14 @@ import { Asset } from "./asset.js";
 import { glob } from "glob";
 import { RuleSet } from "./rule-set.js";
 import type { extType, directoryString, nameString } from "../../shared/general-types.js";
-import { IllegalArgumentError, NotFoundError, ValidationError } from "../../../errors/common-errors.mjs";
-import { duplicatesOfStringList, formatList } from "../../../tools/string-parsers.mjs";
+import { IllegalArgumentError, NotFoundError, ValidationError } from "custom-errors";
+import { duplicatesOfStringList, formatList } from "tools/parsers";
 import fs from "node:fs";
 import { AssetsHashRecords } from "./assets-hash-records.js";
 import { _stabilizePath, type $stable } from "../companion-util.js";
 import type { ExportOutput } from "../../shared/assets-export-classes.js";
-import { OperationFailedError, PrivateConstructorError } from "../../../errors/specialized-errors.mjs";
-import { Log } from '../../../tools/logger.mjs';
+import { OperationFailedError, PrivateConstructorError } from "custom-errors";
+import { Log } from "../../shared/logger.mjs";
 
 
 // PRIVATE HELPERS =======================================================

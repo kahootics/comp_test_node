@@ -1,12 +1,14 @@
 import type { Request, RequestHandler } from 'express';
 import crypto from 'node:crypto';
-import { makePromise } from '../../../tools/make-promise.mjs';
+import { makePromise } from 'tools/misc';
 import type { ServerMessage } from '../../shared/server-message.js';
 import type { Brand } from '../../shared/general-types.js';
 import type { editableEntry } from '../../shared/editable-type-config.js';
 import type { dbType } from '../db/data-base-types.js';
 import { isDbType } from '../db/base-field.js';
-import { IllegalArgumentError, NotFoundError } from '../../../errors/common-errors.mjs';
+import { IllegalArgumentError, NotFoundError } from 'custom-errors';
+import { ZodError, treeifyError, formatError, prettifyError } from 'zod';
+import { ValidationError } from 'custom-errors';
 
 type jobId = Brand<string, 'job-id'>;
 function _generateJobId(): jobId {
@@ -123,7 +125,11 @@ const ok = <R>(data: R): ServerMessage<R> => ({ success: true, data });
 type Ok<T> = typeof ok<T>;
 
 const fail = (e: unknown): ServerMessage<never> => {
-    const err = e instanceof Error ? e : new Error(String(e));
+    const err = (e instanceof Error) ? e : new Error(String(e));
+
+    if ('toObj' in err && typeof err.toObj === 'function')
+        return { success: false, error: err.toObj() };
+
     return { success: false, error: { name: err.name, message: err.message } };
 };
 type Fail = typeof fail;
@@ -187,5 +193,5 @@ type Chunk<T extends string, D extends string, M extends T | undefined> =
 
 const segment = <T extends string, D extends string>(placeholder: D) =>
     <M extends T | undefined = undefined>({ value }: { value?: M }): Chunk<T, D, M> =>
-        (value ?? `:${placeholder}`) as Chunk<T,D,M>;
+        (value ?? `:${placeholder}`) as Chunk<T, D, M>;
 

@@ -2,10 +2,10 @@
 import { Backdrop } from "../../components/backdrop.js";
 import { getFocusableExtremities } from "../../../utilities/get-focusable-extremities.js";
 import type { Popover } from "./popover.mixin.js";
-import { _getPrivateProp, _initPrivateProp, _setPrivateProp, SetOnceWeakMap } from "../../../../../tools/encapsulation.mjs";
+import { _getPrivateProp, _initPrivateProp, _setPrivateProp, SetOnceWeakMap } from "tools/encapsulation";
 import { type ExpandableChangeEvent, expandableChangeEvent } from "./expandable-change-event.js";
-import { createMixin } from "../../../../../tools/create-mixin.mjs";
-import type { Constructor } from "../../../../../tools/create-mixin.mjs";
+import { createMixin } from "tools/encapsulation";
+import type { Constructor } from "tools/encapsulation";
 
 // MIXIN PUBLIC INTERFACE ==============================================================
 export interface Modal extends Popover { }

@@ -1,8 +1,8 @@
-import { createMixin } from "../../../../../tools/create-mixin.mjs";
-import { _getPrivateProp, _initPrivateProp, _setPrivateProp, SetOnceWeakMap } from "../../../../../tools/encapsulation.mjs";
+import { createMixin } from "tools/encapsulation";
+import { _getPrivateProp, _initPrivateProp, _setPrivateProp, SetOnceWeakMap } from "tools/encapsulation";
 import { ContextStack } from "../../../utilities/context-stack.js";
 import { Expandable } from "./expandable.mixin.js";
-import type { Constructor } from "../../../../../tools/create-mixin.mjs";
+import type { Constructor } from "tools/encapsulation";
 import { getAllFocusables } from "../../../utilities/get-focusable-extremities.js";
 
 // MIXIN PUBLIC INTERFACE ==============================================================

@@ -1,4 +1,4 @@
-import { IllegalArgumentError } from "../../../../errors/common-errors.mjs";
+import { IllegalArgumentError } from "custom-errors";
 import { UnmodifiableColumnDescriptor } from "./unmodifiable-column-descriptor.js";
 import type { Admitted } from "../helpers/admitted-types.js";
 

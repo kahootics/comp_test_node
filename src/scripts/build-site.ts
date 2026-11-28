@@ -1,5 +1,4 @@
 import writeAsJsonAt from './node/writers/write-as-json-at.js';
-import { Log } from '../tools/logger.mjs';
 import { CopyRule } from './node/sharp/rules/copy-rule.js';
 import { Asset } from './node/sharp/asset.js';
 import { AssetsLibrary } from './node/sharp/assets-library.js';
@@ -10,7 +9,8 @@ import { writeFile } from 'node:fs/promises';
 import { mkdirSync } from 'node:fs';
 import { compileEditableTypes } from './node/tooling/compile-editable-types.js';
 import { isBuild } from './node/process-env.js';
-import { IllegalAccessError } from '../errors/common-errors.mjs';
+import { IllegalAccessError } from 'custom-errors';
+import { Log } from './shared/logger.mjs';
 
 if (!isBuild) throw new IllegalAccessError(`Cannot build static site and app in dev-mode`);
 

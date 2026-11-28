@@ -2,10 +2,10 @@ import { glob } from "glob/raw";
 import path from "node:path";
 import type z from "zod";
 import { type RuleConstructor, Rule, ruleConstructorStaticShape, type zobject } from "./rule.js";
-import { extendsClass } from "../../../tools/encapsulation.mjs";
+import { extendsClass } from "tools/encapsulation";
 import { pathToFileURL } from "node:url";
 import type { ZodError } from "zod";
-import { ValidationError } from "../../../errors/common-errors.mjs";
+import { ValidationError } from "custom-errors";
 
 // Fetch all available rule classes ===================================================
 /**

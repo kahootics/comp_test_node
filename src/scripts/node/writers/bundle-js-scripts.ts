@@ -2,11 +2,11 @@ import esbuild from 'esbuild';
 import { glob } from 'glob';
 import { writeFile, stat, mkdir } from 'node:fs/promises';
 import path from 'node:path/posix';
-import { Log } from '../../../tools/logger.mjs';
 import { createHashFromBuffer } from './hash.js';
-import { DuplicateOperationError, IllegalArgumentError, NotFoundError } from '../../../errors/common-errors.mjs';
-import { OperationFailedError } from '../../../errors/specialized-errors.mjs';
+import { DuplicateOperationError, IllegalArgumentError, NotFoundError } from 'custom-errors';
+import { OperationFailedError } from 'custom-errors';
 import type { Brand } from '../../shared/general-types.js';
+import { Log } from '../../shared/logger.mjs';
 
 /** Output of the bundles generator function. */
 interface BundledScript extends BundledPartial {

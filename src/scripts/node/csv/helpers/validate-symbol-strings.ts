@@ -1,5 +1,5 @@
-import { ValidationError } from "../../../../errors/common-errors.mjs";
-import { formatList } from "../../../../tools/string-parsers.mjs";
+import { ValidationError } from "custom-errors";
+import { formatList } from "tools/parsers";
 
 /**
  * Validate any amount of strings to be a symbol

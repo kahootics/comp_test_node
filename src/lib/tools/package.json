@@ -1,0 +1,25 @@
+{
+  "name": "tools",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    "./parsers": {
+      "types": "./dist/parsers/index.d.ts",
+      "default": "./dist/parsers/index.js"
+    },
+    "./encapsulation": {
+      "types": "./dist/encapsulation/index.d.ts",
+      "default": "./dist/encapsulation/index.js"
+    },
+    "./misc": {
+      "types": "./dist/misc/index.d.ts",
+      "default": "./dist/misc/index.js"
+    }
+  },
+  "files": ["lib", "types"],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json"
+  }
+}

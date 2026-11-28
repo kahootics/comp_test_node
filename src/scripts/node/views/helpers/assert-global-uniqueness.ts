@@ -1,4 +1,4 @@
-import { IllegalArgumentError } from "../../../../errors/common-errors.mjs";
+import { IllegalArgumentError } from "custom-errors";
 import { NestableUColumnDescriptor } from "../columns/nestable-u-column-descriptor.js";
 import type { ColumnDescriptor } from "../columns/column-descriptor.js";
 import type { EditableColumnDescriptor } from "../columns/editable-column-descriptor.js";

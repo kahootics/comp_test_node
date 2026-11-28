@@ -15,6 +15,7 @@ export const CLIENT_ID = {
     addEditableFieldFormModalId: 'add-editable-form-modal',
     addEditableFieldConfirmModalId: 'add-editable-confirm-modal',
     addEditableFieldFormId: 'add-editable-form',
+    addEditableFieldConfirmMessage: 'confirm-text-box',
 
     editableTypeSelectId: 'editable-type',
     editableLabelInputId: 'editable-label',

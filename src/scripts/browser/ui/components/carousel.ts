@@ -1,8 +1,8 @@
 /* eslint-disable baseline-js/use-baseline */
-import { IllegalArgumentError } from "../../../../errors/common-errors.mjs";
-import { MicrotaskScheduler } from "../../../../tools/microtask-scheduler.mjs";
+import { IllegalArgumentError } from "custom-errors";
+import { MicrotaskScheduler } from "tools/misc";
 import type { Brand } from "../../../shared/general-types.js";
-import { Lock } from "../../../../tools/lock.mjs";
+import { Lock } from "tools/misc";
 import { hiddenStateChangeEvent, type HiddenStateChangeEvent } from "../hidden-state-change-event.js";
 import { Slide } from "../mixins/add_behaviour/slide.mixin.js";
 import { SlideTranslator, type TranslatorHost } from "../slide-translator.js";

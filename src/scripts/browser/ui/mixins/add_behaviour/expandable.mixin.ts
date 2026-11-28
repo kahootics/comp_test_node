@@ -1,9 +1,8 @@
-import { IllegalArgumentError, ValidationError } from "../../../../../errors/common-errors.mjs";
-import { createMixin } from "../../../../../tools/create-mixin.mjs";
-import type { Constructor } from "../../../../../tools/create-mixin.mjs";
-import { _getPrivateProp, _initPrivateProp, SetOnceWeakMap } from "../../../../../tools/encapsulation.mjs";
+import { IllegalArgumentError, ValidationError } from "custom-errors";
+import { createMixin } from "tools/encapsulation";
+import { _getPrivateProp, _initPrivateProp, SetOnceWeakMap } from "tools/encapsulation";
 import { ExpandableChangeEvent, expandableChangeEvent } from "./expandable-change-event.js";
-
+import type { Constructor } from "../../../../shared/general-types.js";
 // EXTENDED CONSTRUCTOR ================================================================
 type Constructed = HTMLElement & {
     connectedCallback?(): void;

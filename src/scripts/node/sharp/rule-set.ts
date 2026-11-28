@@ -2,17 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import sharp, { type Sharp } from "sharp";
 import z from "zod";
-import { Log } from '../../../tools/logger.mjs';
 import type { directoryString, hashString } from "../../shared/general-types.js";
 import { createHashFromBuffer, createHashFromFile } from "../writers/hash.js";
 import type { Asset } from "./asset.js";
 import { AssetsHashRecords } from "./assets-hash-records.js";
 import { AssetRule, BatchRule, Rule, ExportRule, type RuleConstructor } from "./rule.js";
 import { _stabilizePath } from "../companion-util.js";
-import { FileNotFoundError, IllegalAccessError, NotFoundError, NullPointerError } from "../../../errors/common-errors.mjs";
-import { PrivateConstructorError } from "../../../errors/specialized-errors.mjs";
+import { FileNotFoundError, IllegalAccessError, NotFoundError, NullPointerError } from "custom-errors";
+import { PrivateConstructorError } from "custom-errors";
 import { AssetBin } from "./assets-bin.js";
 import { rulesetSchema, allRuleClassesMap } from "./rule-registry.js";
+import { Log } from "../../shared/logger.mjs";
 
 // Class =================================================================================
     /** Sorts the rules by priority. */

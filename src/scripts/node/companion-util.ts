@@ -3,7 +3,7 @@ import path from 'node:path';
 import { ReadStream } from 'node:fs';
 import fs from 'node:fs';
 import config from '../../config/ui-config.mjs';
-import { IllegalAccessError, IllegalArgumentError } from '../../errors/common-errors.mjs';
+import { IllegalAccessError, IllegalArgumentError } from 'custom-errors';
 
 
 

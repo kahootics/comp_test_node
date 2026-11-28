@@ -1,13 +1,13 @@
 import z from "zod";
 import { writeFile, rename, readFile, mkdir } from 'node:fs/promises'
-import { PrivateConstructorError } from "../../../../errors/specialized-errors.mjs";
-import { DuplicateKeyError, IllegalAccessError, IllegalArgumentError, IllegalStateError, NotFoundError } from "../../../../errors/common-errors.mjs";
+import { PrivateConstructorError, ValidationError } from "custom-errors";
+import { DuplicateKeyError, IllegalAccessError, IllegalArgumentError, IllegalStateError, NotFoundError } from "custom-errors";
 import { dbTypeSchema } from "../base-field.js";
-import { Log } from '../../../../tools/logger.mjs';
-import { escapeHtml } from "../../../../tools/string-parsers.mjs";
+import { Log } from '../../../shared/logger.mjs';
+import { escapeHtml } from "tools/parsers";
 import dbConfig from "../../../../config/db-config.mjs";
 import type { dataLabel, dbType } from "../data-base-types.js";
-import { AsyncOperationQueue } from "../../../../tools/async-operation-queue.mjs";
+import { AsyncOperationQueue } from "tools/misc";
 import { compileEditableTypes } from "../../tooling/compile-editable-types.js";
 import { _validateDBIdentifier } from "../helpers/validate-db-identifier.js";
 import { type editableType, type editableConfig, editableEntrySchema, type editableEntry } from "../../../shared/editable-type-config.js";
@@ -112,8 +112,8 @@ const allEditablesSchema = z.array(
  * @param config - Descriptor's specific configuration (use empty {} if none is necessary).
  * @returns the zod schema to parse *values* for the descriptor.
  */
-function _buildSchemaFor<K extends editableType>(type: K, config: editableConfig<K>): ReturnType<(typeof makeSchema)[K]> {
-    const builder = makeSchema[type] as unknown as (c: editableConfig<K>) => ReturnType<(typeof makeSchema)[K]>;
+function _buildSchemaFor<K extends editableType>(edType: K, config: editableConfig<K>): ReturnType<(typeof makeSchema)[K]> {
+    const builder = makeSchema[edType] as unknown as (c: editableConfig<K>) => ReturnType<(typeof makeSchema)[K]>;
     return builder(config);
 }
 /**
@@ -123,9 +123,12 @@ function _buildSchemaFor<K extends editableType>(type: K, config: editableConfig
  * @param config - Configuration to parse based on the editable field type specified (not type checked).
  * @returns the parsed (and typed) configuration.
  */
-function _parseConfigFor<K extends editableType>(type: K, config: unknown): editableConfig<K> {
-    const parser = configSchemas[type] as unknown as z.ZodType<editableConfig<K>>;
-    return parser.parse(config);
+function _getConfigParserFor<K extends editableType>(edType: K): { 
+    parse: (data: unknown) => editableConfig<K>,
+    safeParse: (data: unknown) => z.ZodSafeParseResult<editableConfig<K>>
+} {
+    const parser = configSchemas[edType] as unknown as z.ZodType<editableConfig<K>>;
+    return { parse: parser.parse, safeParse: parser.safeParse };
 }
 // CLASS ========================================================
 
@@ -176,6 +179,12 @@ export class EditableFieldDescriptor {
     get deprecated(): boolean { return this.#deprecated ?? false }
 
     // STARTUP =========================================================================
+    /** 
+     * Plain constructor that assumes everything has been already valiadated; 
+     * it will instantiate the object with the data as they are provided.
+     * 
+     *  @throws {PrivateConstructorError} If the token is not correct.
+     */
     private constructor(token: symbol, schema: editableSchema, label: string, type: editableType, config: editableConfig, defVal: editableValue, deprecated?: boolean) {
         // Enforce privacy
         if (token !== EditableFieldDescriptor.#constructionToken)
@@ -192,16 +201,24 @@ export class EditableFieldDescriptor {
     /**
      * The constructor's helper.
      * 
-     * Builds a descriptor from its base parameters 
+     * Builds a type validated descriptor from its base parameters 
      * (whether they are coming from its de-serialized self or a new instance).
      * 
      * Validates the configuration and schema.
      */
-    static #of(desc: editableEntry) {
-        const { label, type, config, defVal, deprecated } = desc;
-        const validConfig = _parseConfigFor(type, config);
+    static #of({ label, type, config, defVal, deprecated }: editableEntry, { preview=false}={}) {
+        const configParser = _getConfigParserFor(type);
+        const configParseRes = configParser.safeParse(config);
+        if (!configParseRes.success)
+            throw ValidationError.fromIssue(configParseRes.error.issues[0]!, 'config');
+        const validConfig = configParseRes.data;
+
         const schema = _buildSchemaFor(type, validConfig);
-        const validDefault = schema.parse(defVal);
+        const defValParseRes = schema.safeParse(defVal);
+        if (!defValParseRes.success)
+            throw ValidationError.fromIssue(defValParseRes.error.issues[0]!, 'defVal');
+        const validDefault =defValParseRes.data;
+
         return new this(this.#constructionToken, schema, label, type, validConfig, validDefault, deprecated);
     }
 

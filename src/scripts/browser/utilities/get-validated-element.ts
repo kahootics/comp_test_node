@@ -1,4 +1,4 @@
-import { IllegalArgumentError, NullPointerError, ValidationError } from "../../../errors/common-errors.mjs";
+import { IllegalArgumentError, NullPointerError, ValidationError } from "custom-errors";
 
 
 /**

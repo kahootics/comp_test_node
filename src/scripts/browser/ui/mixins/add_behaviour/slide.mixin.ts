@@ -1,7 +1,7 @@
 /* eslint-disable baseline-js/use-baseline */
-import { IllegalArgumentError, IllegalStateError } from "../../../../../errors/common-errors.mjs";
-import { createMixin } from "../../../../../tools/create-mixin.mjs"
-import type { Constructor } from "../../../../../tools/create-mixin.mjs";
+import { IllegalArgumentError, IllegalStateError } from "custom-errors";
+import { createMixin } from "tools/encapsulation"
+import type { Constructor } from "tools/encapsulation";
 import { HiddenStateChangeEvent, hiddenStateChangeEvent } from "../../hidden-state-change-event.js";
 import { InertPolyfill, type InertCapable } from "./inert-polyfill.mixin.js";
 

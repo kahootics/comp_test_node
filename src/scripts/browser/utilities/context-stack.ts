@@ -1,4 +1,4 @@
-import { IllegalArgumentError } from "../../../errors/common-errors.mjs";
+import { IllegalArgumentError } from "custom-errors";
 //import { MicrotaskScheduler } from "../../../tools/microtask-scheduler.mjs";
 
 export interface GetAboveOptions {

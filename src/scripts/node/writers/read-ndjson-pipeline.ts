@@ -1,6 +1,6 @@
 import { createReadStream, type PathLike } from "fs";
 import type z from "zod";
-import { readLines } from "../../../tools/read-lines.mjs";
+import { readLines } from "tools/misc";
 
 export async function* readNdjsonPipeline<S extends z.ZodType>(
     path: PathLike,

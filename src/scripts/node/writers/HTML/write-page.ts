@@ -1,8 +1,8 @@
 import path from "path";
 import { mkdir, writeFile } from 'node:fs/promises';
-import { IllegalArgumentError } from "../../../../errors/common-errors.mjs";
-import { Log } from '../../../../tools/logger.mjs';
+import { IllegalArgumentError } from "custom-errors";
 import { statSync } from "node:fs";
+import { Log } from "../../../shared/logger.mjs";
 
 
 const HTML = (title: string, content: string, ...headTags: string[]) =>

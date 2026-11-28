@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { NotFoundError, IllegalArgumentError, ValidationError, IllegalAccessError, DuplicateKeyError } from '../../../errors/common-errors.mjs';
+import { NotFoundError, IllegalArgumentError, ValidationError, IllegalAccessError, DuplicateKeyError } from 'custom-errors';
 
 export function _handleError(err: Error, req: Request, res: Response, next: NextFunction) {
     if (err instanceof NotFoundError)

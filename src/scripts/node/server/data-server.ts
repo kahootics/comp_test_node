@@ -3,7 +3,7 @@ import { BundlersRegistry } from '../bundlers/bundlers-registry.js';
 import { DataBaseRegistry } from '../db/data-base.js';
 import { EditableFieldDescriptor } from '../db/editables/editable-field.js';
 import { RowsBuilder } from '../views/rows-builder.js';
-import { NotFoundError } from '../../../errors/common-errors.mjs';
+import { NotFoundError } from 'custom-errors';
 import path from 'node:path';
 import { editableEntrySchema } from '../../shared/editable-type-config.js';
 import normalizeCellArray from '../csv/helpers/normalize-cell-array.js';
@@ -98,7 +98,15 @@ export function runServer() {
 
     // Add editable field to db
 
-    app.post('edb/:type/preview/', asyncJob('edb', async (req, ok, fail) => {
+    app.post('/edb/:type/:action/', asyncJob('edb', async (req, ok, fail) => {
+        const type = typeof req.params.type === 'string' ? req.params.type : null;
+        if (!type) return fail('no valid database');
+        const action: 'commit' | 'preview' | null =
+            req.params.action === 'commit'
+                ? req.params.action
+                : req.params.action === 'preview'
+                    ? req.params.action : null;
+        if (!action) return fail('no action to perform');
         // Prepare Candidate
         const candidate: Record<string, any> = {};
         Object.entries(req.query).forEach(e => _unpackEntry(e, candidate));
@@ -107,39 +115,17 @@ export function runServer() {
         if (!ed.success) return fail(ed.error);
 
         // get Db
-        const db = DataBaseRegistry.get('MODC');
+        const db = DataBaseRegistry.get(type);
         await db.ready;
 
-        return db.checkEditableField(ed.data)
-            .then(
-                (res) => ok(res.toJSON()),
-                (rej) => {
-                    if (rej instanceof ZodError)
-                        console.log(rej.message)
-                    return fail(rej)
-                } // Not sent as a reject!
-            );
-    }));
-
-    app.patch('/edb/:type/commit/', asyncJob('edb', async (req, ok, fail) => {
-        // Prepare Candidate
-        const candidate: Record<string, any> = {};
-        Object.entries(req.query).forEach(e => _unpackEntry(e, candidate));
-
-        const ed = await editableEntrySchema.safeParseAsync(candidate);
-        if (!ed.success) return fail(ed.error);
-
-        // get Db
-        const db = DataBaseRegistry.get('MODC');
-        await db.ready;
-
-        return db.addEditableField(ed.data)
+        return (action === 'preview'
+            ? db.checkEditableField(ed.data)
+            : db.addEditableField(ed.data))
             .then(
                 (res) => ok(res.toJSON()),
                 (rej) => fail(rej) // Not sent as a reject!
-            )
+            );
     }));
-
 
 
     app.use(_handleError);

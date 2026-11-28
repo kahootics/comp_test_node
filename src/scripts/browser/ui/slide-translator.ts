@@ -2,7 +2,7 @@
 // ^Ignore 'inert' attribute for it is polyfilled
 // HELPER ========================================================
 
-import { IllegalArgumentError, IllegalStateError } from "../../../errors/common-errors.mjs";
+import { IllegalArgumentError, IllegalStateError } from "custom-errors";
 import { Movement, type direction } from "../utilities/movement.js";
 import { Slide } from "./mixins/add_behaviour/slide.mixin.js";
 import type { Brand } from "../../shared/general-types.js";

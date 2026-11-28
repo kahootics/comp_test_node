@@ -1,4 +1,4 @@
-import { IllegalAccessError, IllegalArgumentError, IllegalStateError } from "../../../errors/common-errors.mjs";
+import { IllegalAccessError, IllegalArgumentError, IllegalStateError } from "custom-errors";
 import type { Brand } from "../../shared/general-types.js";
 
 export type horizontalDirection = Brand<true, 'horizontal-direction'>;

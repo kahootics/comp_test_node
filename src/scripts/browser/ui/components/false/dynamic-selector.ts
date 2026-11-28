@@ -187,6 +187,9 @@ export class DynamicSelector extends HTMLElement {
     public get validationMessage(): string { return this.#input.validationMessage; }
     public checkValidity(): boolean { return this.#input.checkValidity(); }
     public reportValidity(): boolean { return this.#input.reportValidity(); }
+    public setCustomValidity(error: string): void  {
+        return this.#input.setCustomValidity(error);
+    }
 
     // ATTRIBUTES ================================================
 
@@ -363,6 +366,7 @@ export class DynamicSelector extends HTMLElement {
         this.#status.textContent = '';
         this.#input.removeAttribute('aria-invalid');
         this.#input.removeAttribute('aria-describedby');
+        this.#input.setCustomValidity('');
     }
 
     // EVENTS =======================

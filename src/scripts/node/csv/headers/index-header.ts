@@ -1,4 +1,4 @@
-import { IllegalArgumentError } from '../../../../errors/common-errors.mjs';
+import { IllegalArgumentError } from 'custom-errors';
 import { NestableHeader } from './nestable-header.js';
 import { assertInteger } from '../helpers/assert-integer.js';
 import { NestedHeader } from './nested-header.js';

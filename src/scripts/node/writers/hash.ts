@@ -2,7 +2,7 @@ import { createHash, type BinaryLike } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { hashString, pathString } from '../../shared/general-types.js';
-import { stableStringify } from '../../../tools/string-parsers.mjs';
+import { stableStringify } from 'tools/parsers';
 
 /** 
  * @param algorithm - Hashing algorithm (defaults to `md5`)

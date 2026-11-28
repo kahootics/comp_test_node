@@ -1,4 +1,4 @@
-import { IllegalArgumentError, IllegalStateError } from "../../errors/common-errors.mjs";
+import { IllegalArgumentError, IllegalStateError } from "custom-errors";
 import type { nameString } from "./general-types.js";
 
 export function pathFromDist(path: string) {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { Asset } from '../../../src/scripts/node/sharp/asset.js';
-import { IllegalArgumentError } from '../../../src/errors/common-errors.mjs';
+import { IllegalArgumentError } from '../../../src/errors/index.js';
 import path from 'path';
 import { asName, asDir, asExt } from '../../utils.js';
 

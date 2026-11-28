@@ -1,5 +1,5 @@
-import { IllegalStateError, NotFoundError } from "../../../errors/common-errors.mjs";
-import { _assertRegistered, _getPrivateProp, _initPrivateProp } from "../../../tools/encapsulation.mjs";
+import { IllegalStateError, NotFoundError } from "custom-errors";
+import { _assertRegistered, _getPrivateProp, _initPrivateProp } from "tools/encapsulation";
 import type { route } from "./router-types.js";
 
 declare const ROUTE_ANCHOR_CLASS: string;

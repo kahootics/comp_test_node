@@ -1,4 +1,4 @@
-import { IllegalArgumentError } from '../../../../errors/common-errors.mjs';
+import { IllegalArgumentError } from 'custom-errors';
 import { HeaderEntry } from './header-entry.js';
 import type { IndexHeader } from './index-header.js';
 import type { HeaderKeys } from '../headers-types.js';

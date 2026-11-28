@@ -1,4 +1,4 @@
-import { DuplicateKeyError, IllegalArgumentError, NotFoundError, ValidationError } from "../../../../errors/common-errors.mjs";
+import { DuplicateKeyError, IllegalArgumentError, NotFoundError, ValidationError } from "custom-errors";
 import { stableHash } from "../../writers/hash.js";
 import { DBRecord } from "./record.js";
 import type { hashString } from "../../../shared/general-types.js";

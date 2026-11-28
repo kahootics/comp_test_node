@@ -12,7 +12,7 @@ vi.mock('node:fs/promises', () => {
 });
 
 
-vi.mock('../../../../src/tools/logger.mjs', () => ({
+vi.mock('tools/misc', () => ({
     Log: { msg: vi.fn(), file: vi.fn() },
 }));
 

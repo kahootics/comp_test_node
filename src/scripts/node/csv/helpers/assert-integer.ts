@@ -1,4 +1,4 @@
-import { ValidationError } from '../../../../errors/common-errors.mjs';
+import { ValidationError } from 'custom-errors';
 
 export function assertInteger(index: number) {
     if (!Number.isInteger(index))

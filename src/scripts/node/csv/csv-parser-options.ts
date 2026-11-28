@@ -1,7 +1,7 @@
-import { PrivateConstructorError } from "../../../errors/specialized-errors.mjs";
+import { PrivateConstructorError } from "custom-errors";
 import { validateSymbolStrings } from "./helpers/validate-symbol-strings.js";
-import { duplicatesOfStringList, formatList } from "../../../tools/string-parsers.mjs";
-import { DuplicateKeyError } from "../../../errors/common-errors.mjs";
+import { duplicatesOfStringList, formatList } from "tools/parsers";
+import { DuplicateKeyError } from "custom-errors";
 
 
 

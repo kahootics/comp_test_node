@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    //"sourceMap": true, 
+    "declaration": true,
+    "allowJs": true,
+    "checkJs": true,
+    "removeComments": false,
+    "moduleDetection": "force",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "verbatimModuleSyntax": true,
+    "emitDeclarationOnly": false,
+    "declarationMap": true,
+    "outDir": "dist",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+    "rootDir": "./lib",
+    "noEmitOnError": true,
+    "stripInternal": true,
+    "lib": ["ES2022", "WebWorker"],
+    "types": [],
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
+  
+
+  },
+  "include": ["lib", "../../scripts/browser/utilities/logger.js"]
+}

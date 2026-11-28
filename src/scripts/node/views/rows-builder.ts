@@ -1,5 +1,5 @@
-import { IllegalAccessError, IllegalArgumentError, IllegalStateError } from "../../../errors/common-errors.mjs";
-import { formatList } from "../../../tools/string-parsers.mjs";
+import { IllegalAccessError, IllegalArgumentError, IllegalStateError } from "custom-errors";
+import { formatList } from "tools/parsers";
 import { reservedKeywords } from "../db/base-field.js";
 import { Admitted } from "./helpers/admitted-types.js";
 import { _unpackdataShape } from "./helpers/unpack-data-schema.js";

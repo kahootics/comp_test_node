@@ -2,9 +2,9 @@
 import fs, { statSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { Log } from '../../../tools/logger.mjs';
 import hashFile from './hash.js';
-import { IllegalArgumentError } from '../../../errors/common-errors.mjs';
+import { IllegalArgumentError } from 'custom-errors';
+import { Log } from '../../shared/logger.mjs';
 
 /**
  * Options list for writing JSON document.

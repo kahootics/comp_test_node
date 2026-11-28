@@ -1,7 +1,7 @@
 import path from "path";
 import type { nameString, directoryString, extType } from "../../shared/general-types.js";
-import { IllegalArgumentError } from "../../../errors/common-errors.mjs";
-import { parseQueryString } from "../../../tools/string-parsers.mjs";
+import { IllegalArgumentError } from "custom-errors";
+import { parseQueryString } from "tools/parsers";
 import { _stabilizePath, type $stable } from "../companion-util.js";
 
 /**

@@ -9,9 +9,12 @@ export interface EditablesFor {
     ffg?: string;
     SENUA?: boolean;
     BENUA?: boolean;
+    Art?: ("t")[];
+    hh?: number;
   }
 
   LDOR: {
+    hh?: boolean;
   }
 
   TEST: {

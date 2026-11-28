@@ -1,8 +1,9 @@
 import { glob } from "glob/raw";
 import { pathToFileURL } from "node:url";
-import { NotFoundError, IllegalStateError } from "../../../errors/common-errors.mjs";
+import { NotFoundError, IllegalStateError } from "custom-errors";
 import { Bundler } from "./bundler.js";
 import path from "node:path/posix";
+import type { dbType } from "../db/data-base-types.js";
 
 const bundlersGlob = path.join(path.dirname(import.meta.url), '**/*-bundler.{js,ts,mjs}');
 
@@ -30,6 +31,13 @@ class BundlersRegister {
      */
     public async getAllAvailableBundlerIds(): Promise<string[]> {
         return Array.from((await this.#ensureBundlers()).keys());
+    }
+
+    public async getAllAvailableBundlerEntries(): Promise<[string, dbType][]> {
+        return this.#ensureBundlers()
+            .then(bundlersMap => Array.from(bundlersMap.values())
+                .map(bundler => [bundler.id, bundler.outputType])
+            );
     }
 
     /**

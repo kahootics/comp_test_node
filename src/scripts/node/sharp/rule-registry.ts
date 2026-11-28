@@ -1,4 +1,4 @@
-import { Log } from "../../../tools/logger.mjs";
+import { Log } from "../../shared/logger.mjs";
 import { buildRuleRegistry } from "./build-rule-registry.js";
 import path from "path/posix";
 

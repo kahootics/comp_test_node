@@ -1,12 +1,12 @@
 import sharp from 'sharp';
-import { Log } from '../../../../tools/logger.mjs';
 import z from 'zod';
 import { Asset } from '../asset.js';
-import { ValidationError } from '../../../../errors/common-errors.mjs';
+import { ValidationError } from 'custom-errors';
 import { CopyRule } from './copy-rule.js';
 import { SrcsetOutput } from "../../../shared/assets-export-classes.js";
 import type { directoryString } from '../../../shared/general-types.js';
 import { stat } from 'node:fs/promises';
+import { Log } from '../../../shared/logger.mjs';
 
 
 const widthsSchema = z.array(z.int().min(100)).nonempty();

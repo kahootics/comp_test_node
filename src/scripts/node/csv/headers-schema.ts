@@ -1,5 +1,5 @@
-import { IllegalArgumentError, ValidationError, IllegalStateError } from '../../../errors/common-errors.mjs';
-import { formatList, stableStringify } from '../../../tools/string-parsers.mjs';
+import { IllegalArgumentError, ValidationError, IllegalStateError } from 'custom-errors';
+import { formatList, stableStringify } from 'tools/parsers';
 import { CsvParserOptions } from './csv-parser-options.js';
 import { FlatHeader } from './headers/flat-header.js';
 import { HeaderEntry } from './headers/header-entry.js';
@@ -7,7 +7,7 @@ import { IndexHeader } from './headers/index-header.js';
 import { NestedHeader } from './headers/nested-header.js';
 import { findNearestIndex } from './helpers/find-nearest-index.js';
 import type { NestableHeader } from './headers/nestable-header.js';
-import { PrivateConstructorError } from '../../../errors/specialized-errors.mjs';
+import { PrivateConstructorError } from 'custom-errors';
 
 function isEmpty(value: unknown): boolean {
     return value === null || value === undefined;

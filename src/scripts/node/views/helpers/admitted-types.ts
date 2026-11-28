@@ -1,4 +1,4 @@
-import { IllegalArgumentError } from "../../../../errors/common-errors.mjs";
+import { IllegalArgumentError } from "custom-errors";
 import z from "zod";
 import type { Brand } from "../../../shared/general-types.js";
 

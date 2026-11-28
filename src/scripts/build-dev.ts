@@ -4,16 +4,16 @@ import { runServer } from "./node/server/data-server.js";
 import { writePage } from "./node/writers/HTML/write-page.js";
 import { CLIENT_ID } from "./shared/client-ids.js";
 import { isDev } from "./node/process-env.js";
-import { IllegalAccessError } from "../errors/common-errors.mjs";
+import { IllegalAccessError } from "custom-errors";
 import { bundleJsScripts } from "./node/writers/bundle-js-scripts.js";
-import { dictionayResolver } from "../tools/dictionary-resolver.mjs";
+import { dictionayResolver } from "tools/parsers";
 import { CUSTOM_TAGS } from "./shared/client-custom-elements-tags.js";
 import { AddEditableFieldForm } from "./node/server/build-editable-field-form.js";
 
 if (!isDev) throw new IllegalAccessError(`Cannot build database and server in build-mode`);
 
 await bundleJsScripts(
-    'src/scripts/browser/data-client.{ts,js}',
+    'src/scripts/browser/client/data-client.{ts,js}',
     'dist', {
     target: ['ES2022'],
     sourcemap: 'external'
@@ -52,7 +52,8 @@ const {
     containerId, containerTitleId,
     formCollapseControlId,
     optionsFormId, mainMenuId,loggerId,
-    cancelAddEditableFieldButtonId,addEditableFieldConfirmModalId
+    cancelAddEditableFieldButtonId,addEditableFieldConfirmModalId,
+    addEditableFieldConfirmMessage
 } = CLIENT_ID;
 const { falseModal, falseSelect, dynamicSelector, expandable } = CUSTOM_TAGS;
 
@@ -88,8 +89,8 @@ const addEditableFieldForm =
     + AddEditableFieldForm
     + `<button id="${addEditableFieldButtonId}" type="submit">Add Editable Field to Current DB</button>`
     + `<button type="reset">Reset</button>`
+    + `<${falseModal} id="${addEditableFieldConfirmModalId}" controlledby="${cancelAddEditableFieldButtonId}"><p>Confirm action: </p><p id="${addEditableFieldConfirmMessage}"></p><button type="submit">Confirm</button><button id="${cancelAddEditableFieldButtonId}" type="button">Cancel</button></${falseModal}>`
     + '</form>'
-    + `<${falseModal} id="${addEditableFieldConfirmModalId}" controlledby="${cancelAddEditableFieldButtonId}"><p>Confirm action:</p><button type="submit">Confirm</button><button id="${cancelAddEditableFieldButtonId}" type="button">Cancel</button></${falseModal}>`
     + `</${falseModal}>`;
 
 // MAIN MENU =====================

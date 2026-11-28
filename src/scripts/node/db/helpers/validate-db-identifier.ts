@@ -1,5 +1,5 @@
 import { ZodType } from "zod";
-import { ValidationError } from "../../../../errors/common-errors.mjs";
+import { ValidationError } from "custom-errors";
 import { DBInitSchemas } from "../data-base-init.js";
 import { dbTypeRegEx } from "../base-field.js";
 import type { dbType } from "../data-base-types.d.js";

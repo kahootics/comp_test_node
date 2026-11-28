@@ -1,4 +1,4 @@
-import { IllegalAccessError } from '../../../../errors/common-errors.mjs';
+import { IllegalAccessError } from 'custom-errors';
 import { NestableHeader } from './nestable-header.js';
 import { setPath } from '../helpers/set-path.js';
 import type { IndexHeader } from './index-header.js';

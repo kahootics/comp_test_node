@@ -1,6 +1,6 @@
 {
   "name": "tuxborn-companion",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "author": "kahootics",
   "description": "",
   "main": "dist/main.js",
@@ -8,7 +8,7 @@
     "git": "node scripts/git.mjs",
     "git:update": "node scripts/git-update.mjs",
     "clear:dist": "node scripts/clear-dist.mjs",
-    "predev": "node --import tsx scripts/boot.mjs",
+    "predev": "npm run build:libs && node --import tsx scripts/boot.mjs",
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build.mjs",
     "lint": "eslint .",
@@ -17,7 +17,9 @@
     "write": "tsc",
     "mute": "tsx src/scripts/node/sharp/mutate.ts",
     "set": "tsx src/scripts/node/sharp/build-srcset.ts",
-    "copy": "tsx src/scripts/node/writers/copy-at.ts"
+    "copy": "tsx src/scripts/node/writers/copy-at.ts",
+    "build:libs": "npm run build --workspaces --if-present",
+    "postinstall": "npm run build:libs"
   },
   "repository": {
     "type": "git",
@@ -26,6 +28,9 @@
   "keywords": [],
   "license": "ISC",
   "type": "module",
+  "workspaces": [
+    "src/lib/*"
+  ],
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^25.9.1",
@@ -41,9 +46,11 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.0",
     "vitest": "^4.1.9",
-    "zod": "^4.4.3"
+    "zod": "^4.4.3",
+    "eslint-plugin-baseline-js": "^0.7.5"
   },
   "dependencies": {
-    "eslint-plugin-baseline-js": "^0.7.5"
+    "custom-errors": "*",
+    "tools": "*"
   }
 }

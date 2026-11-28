@@ -1,4 +1,4 @@
-import { escapeHtml } from "../../../../tools/string-parsers.mjs";
+import { escapeHtml } from "tools/parsers";
 import type { Brand } from "../../../shared/general-types.js";
 
 type tableCell = Brand<string, 'cell'>;

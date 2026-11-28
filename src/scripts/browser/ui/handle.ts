@@ -1,4 +1,4 @@
-import { IllegalArgumentError } from "../../../errors/common-errors.mjs";
+import { IllegalArgumentError } from "custom-errors";
 
 interface HandleTarget {
     style: CSSStyleDeclaration,

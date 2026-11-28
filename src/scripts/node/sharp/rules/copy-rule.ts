@@ -8,8 +8,8 @@ import { AssetOutput } from "../../../shared/assets-export-classes.js";
 import { Asset } from "../asset.js";
 import sharp, { type Sharp } from "sharp";
 import { createHashFromBuffer } from "../../writers/hash.js";
-import { Log } from '../../../../tools/logger.mjs';
 import { _stabilizePath } from "../../companion-util.js";
+import { Log } from "../../../shared/logger.mjs";
 
 const hashSchema = z.boolean().default(false);
 type hashType = z.infer<typeof hashSchema>;

@@ -4,8 +4,7 @@ import z from "zod";
 import type { directoryString, hashString } from "../../shared/general-types.js";
 import appConfig from "../../../config/ui-config.mjs";
 import { _stabilizePath, type $stable } from "../companion-util.js";
-import { PrivateConstructorError } from "../../../errors/specialized-errors.mjs";
-import { Log } from '../../../tools/logger.mjs';
+import { PrivateConstructorError } from "custom-errors";
 
 const LIB_PATH = appConfig.paths.assetsHashLibrary;
 

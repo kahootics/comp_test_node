@@ -1,5 +1,5 @@
 import z from "zod";
-import { IllegalArgumentError, IllegalStateError } from "../../../../errors/common-errors.mjs";
+import { IllegalArgumentError, IllegalStateError } from "custom-errors";
 import type { UnmodifiableColumnDescriptor } from "../columns/unmodifiable-column-descriptor.js";
 import { PrimitiveUColumnDescriptor } from "../columns/primitive-u-column-descriptor.js";
 import { NestableUColumnDescriptor } from "../columns/nestable-u-column-descriptor.js";

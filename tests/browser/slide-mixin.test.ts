@@ -10,7 +10,7 @@ vi.mock('../../src/ui/components/mixins/add_behaviour/inert-polyfill.mixin.js', 
 import { Slide } from '../../src/scripts/browser/ui/mixins/add_behaviour/slide.mixin.js';
 import { InertPolyfill } from '../../src/scripts/browser/ui/mixins/add_behaviour/inert-polyfill.mixin.js';
 import { HiddenStateChangeEvent, hiddenStateChangeEvent } from '../../src/scripts/browser/ui/hidden-state-change-event.js';
-import { IllegalArgumentError, IllegalStateError } from '../../src/errors/common-errors.mjs';
+import { IllegalArgumentError, IllegalStateError } from '../../src/errors/index.js';
 import { installAnimations, startAnimation, startTransition } from './animations.mock.js';
 import { createMixin, type Constructor } from '../../src/tools/create-mixin.mjs';
 

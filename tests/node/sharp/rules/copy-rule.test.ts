@@ -3,10 +3,10 @@ import {mkdir, stat} from 'node:fs/promises';
 import path from 'node:path/posix';
 import { Asset } from '../../../../src/scripts/node/sharp/asset.js';
 import { CopyRule } from '../../../../src/scripts/node/sharp/rules/copy-rule.js';
-import { Log } from '../../../../src/tools/logger.mjs';
+import { Log } from 'tools/misc';
 import { stableHash } from '../../../../src/scripts/node/writers/hash.js';
 
-vi.mock('../../../../src/tools/logger.mjs', () => ({
+vi.mock('tools/misc', () => ({
     Log: { msg: vi.fn(), file: vi.fn() },
 }));
 

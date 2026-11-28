@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    //"sourceMap": true, 
+    "declaration": true,
+    "allowJs": true,
+    "checkJs": true,
+    "removeComments": false,
+    "moduleDetection": "force",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "verbatimModuleSyntax": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": true,
+    "outDir": "types",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
+    "rootDir": ".",
+    "noEmitOnError": true,
+    "stripInternal": true,
+    "lib": ["ES2022"],
+    "types": [],
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
+  
+
+  },
+  "include": ["index.js", "src"]
+}

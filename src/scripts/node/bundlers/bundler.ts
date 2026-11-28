@@ -1,4 +1,4 @@
-import { IllegalArgumentError } from "../../../errors/common-errors.mjs";
+import { IllegalArgumentError } from "custom-errors";
 import { DataBaseRegistry, type DataBase } from "../db/data-base.js";
 import type { dbType } from "../db/data-base-types.js";
 import type { FlatRecord } from "../db/records/flat-record.js";
