@@ -25,6 +25,7 @@
     "type": "git",
     "url": "git@github-kahootics:kahootics/comp_test_node.git"
   },
+  "engines": { "node": ">=24.15.0" },
   "keywords": [],
   "license": "ISC",
   "type": "module",

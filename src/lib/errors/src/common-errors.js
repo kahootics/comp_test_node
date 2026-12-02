@@ -74,12 +74,13 @@ function formatList(joiners, and) {
  *     1. inproper access to a resource
  *     2. authorization denied by a security protocool
  * 
- * BaseError
+ BaseError
  ├─ IllegalStateError
- │   └─ SingletonNotInitializedError / SingletonDuplicateError
+ │   ├─ SingletonNotInitializedError
+ │   └─ SingletonDuplicateError
  ├─ IllegalAccessError
  │   └─ PrivateConstructorError
- ├─ InvariantError            (ex AssertionError)
+ ├─ InvariantError     
  ├─ UnsupportedOperationError
  ├─ OperationFailedError
  │   ├─ IOError
@@ -89,11 +90,11 @@ function formatList(joiners, and) {
  ├─ PermissionDeniedError
  └─ InvalidValueError
      ├─ IllegalArgumentError
-     ├─ ValidationError       (con issues)
-     ├─ MissingValueError     (ex NullPointerError)
+     ├─ ValidationError   
+     ├─ MissingValueError   
      ├─ DuplicateKeyError
-     ├─ ParseError            (con FormatError fuso o figlio)
-     └─ ConfigurationError    (se sempre strutturata)
+     ├─ ParseError  
+     └─ ConfigurationError    
  */
 
 class BaseError extends Error {
